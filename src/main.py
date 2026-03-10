@@ -14,6 +14,7 @@ from sklearn.metrics import (
     roc_auc_score,
     roc_curve,
 )
+from sklearn.model_selection import train_test_split
 import matplotlib.pyplot as plt
 
 
@@ -31,7 +32,7 @@ def make_synthetic_oncology(n_rows=500, seed=42):
     smoking = rng.integers(0, 2, size=n_rows)
 
     z = (
-        -8.0
+        -10.5
         + 0.08 * biomarker
         + 0.9 * tumor_size
         + 0.03 * age
@@ -119,9 +120,9 @@ def main():
     ].values
     y = df["malignant"].values
 
-    split = int(len(df) * 0.8)
-    X_train, X_test = X[:split], X[split:]
-    y_train, y_test = y[:split], y[split:]
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=args.seed
+    )
 
     model = LogisticRegression(solver="liblinear")
     model.fit(X_train, y_train)
@@ -154,12 +155,12 @@ def main():
     plot_sigmoid_curve(
         model,
         feature_medians,
-        os.path.join(args.output_dir, "sigmoid_curve.png"),
+        os.path.join(args.output_dir, "sigmoid_curve.svg"),
     )
     plot_roc_curve(
         y_test,
         test_proba,
-        os.path.join(args.output_dir, "roc_curve.png"),
+        os.path.join(args.output_dir, "roc_curve.svg"),
     )
 
 

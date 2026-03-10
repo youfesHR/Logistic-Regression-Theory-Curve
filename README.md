@@ -1,70 +1,51 @@
-# Logistic Regression — Theory & Curve (Oncology)
+# Logistic Regression â€” Theory & Curve (Oncology)
 
-A compact, portfolio-ready project that explains logistic regression in a healthcare (oncology) context and generates the key curves that make the model intuitive. The example predicts whether a tumor is malignant based on simple clinical features.
+## Overview
+This repository provides a detailed, portfolio-ready demonstration of **Logistic Regression**, utilizing a synthetically generated oncology (cancer) dataset. The project illustrates the mathematical theory behind logistic regression, maps data through a Sigmoid function, trains a machine learning model, evaluates its performance, and visualizes the results.
 
-## Why Logistic Regression
-Logistic regression converts a linear score into a probability using the sigmoid function.
+## Key Features
+- **Synthetic Medical Data Generation**: Simulates patient records with features such as `biomarker_level`, `tumor_size_cm`, `age`, `gene_mutation`, and `smoking` status to calculate the ground-truth probability of a tumor being `malignant`.
+- **Logistic Regression Model**: Implements a predictive classification pipeline using `scikit-learn`.
+- **Performance Evaluation**: Provides detailed metrics including Accuracy, Precision, Recall, F1-Score, ROC-AUC, and the Confusion Matrix.
+- **Visualizations**: 
+  - **Sigmoid Curve**: Demonstrates how changing a single feature (`biomarker_level`) shifts the probability of malignancy from 0 to 1, holding other features constant at their medians.
+  - **ROC Curve**: Showcases the trade-off between the True Positive Rate and False Positive Rate.
 
-- Linear score: `z = b0 + b1*x1 + b2*x2 + ...`
-- Probability: `p = 1 / (1 + e^(-z))`
+## Dataset
+The dataset `data/oncology_synthetic.csv` is dynamically generated during the pipeline execution (500 rows).
 
-That probability `p` is bounded between 0 and 1 and can be interpreted as risk.
+**Features:**
+- `biomarker_level` (Continuous)
+- `tumor_size_cm` (Continuous)
+- `age` (Continuous)
+- `gene_mutation` (Binary: 0 or 1)
+- `smoking` (Binary: 0 or 1)
+- `malignant` (Target binary classification: 0 or 1)
 
-## What This Project Shows
-- A clean oncology-themed dataset (synthetic)
-- A trained logistic regression model
-- The sigmoid curve (probability vs biomarker)
-- A ROC curve to visualize classification tradeoffs
-- Clear metrics: accuracy, precision, recall, F1, ROC AUC
+## Setup & Running the Code
 
-## Project Structure
-- `src/main.py` training + plots
-- `data/oncology_synthetic.csv` small sample dataset (synthetic)
-- `outputs/` generated curves and sample output
-
-## Usage
-1. Create and activate a virtual environment
-2. Install dependencies
-3. Run the script
-
+### Requirements
+Ensure you have the required libraries installed:
 ```bash
-python -m venv .venv
-.venv\Scripts\activate
 pip install -r requirements.txt
-python src\main.py --output-dir outputs
 ```
 
-## Sample Console Output
-Your numbers will vary slightly because the data is synthetic.
-
-```
-Dataset: 500 rows, 5 features
-Train accuracy: 0.86
-Test accuracy: 0.84
-Precision: 0.83
-Recall: 0.81
-F1: 0.82
-ROC AUC: 0.90
-Confusion matrix:
-[[123  18]
- [ 22  87]]
+### Execution
+Run the main pipeline to generate the dataset, train the model, evaluate the outputs, and generate vector graphics:
+```bash
+python src/main.py --rows 500 --seed 42
 ```
 
-## Sample Curves (Illustrative)
-These are example plots to show what the outputs look like. Run the script to generate real plots.
+### Outputs
+The code evaluates the model, outputs performance metrics to the console, and generates SVG graphics in the `outputs/` folder:
+- `outputs/sigmoid_curve.svg`
+- `outputs/roc_curve.svg`
 
-Sigmoid Curve
+## Mathematical Intuition
+Logistic regression is used to predict the probability of a binary outcome. It models the log-odds of the target as a linear combination of the features, then applies the Sigmoid function to squash the value between 0 and 1:
 
-![Sigmoid curve](outputs/sigmoid_curve.svg)
+$P(Y=1) = \frac{1}{1 + e^{-z}}$
 
-ROC Curve
+Where $z$ is the linear equation: $z = w_0 + w_1x_1 + w_2x_2 + ... + w_nx_n$
 
-![ROC curve](outputs/roc_curve.svg)
-
-## How To Interpret The Curve In Oncology
-- Low `z` scores mean low probability of malignancy.
-- High `z` scores mean high probability of malignancy.
-- The steep middle region is where small biomarker changes cause large risk shifts.
-
-## Notes
-This project uses synthetic data only. It is not for clinical use.
+This ensures that regardless of the features' values, the resulting probability is always valid for clinical classifications (bounded between 0 and 1).
